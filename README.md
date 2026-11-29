@@ -60,7 +60,7 @@ A point-to-point account is only for the point-to-point program. New endpoint cr
 
 One output has one source. One input can feed several outputs. An output with no route is silence. A crosspoint changes as soon as you click it. It does not create the return path: the way back is a second route, from the other computer. Apply on this page saves the two endpoints, the bitrate, and the fixed playout delay. Quality is 12–256 kbps per channel, and 24 is the usual value. The delay is 20–500 ms, and 40 is the usual value. The crosspoint itself appears after both computers have published a sound card.
 
-![A routing group for two studios, before either card is published](images/admin-p2p.png)
+![A routing group with the crosspoint between the two endpoints](images/admin-p2p.png)
 
 ### Status
 
@@ -80,7 +80,7 @@ The operator page is `/` on the same server. The person signs in with the name a
 
 After sign-in the desk is one card for each assigned channel. The colour bar matches the channel colour.
 
-![Camera 1 on Production, Cameras, and Program](images/user-panel.png)
+![An operator desk, with the party channels and two private cards](images/user-panel.png)
 
 Talk latches with a tap and stays on only while held if the button is held down. Listen turns what you hear on and off. The two faders run from 0 to 200. 100 is normal, 0 is silence, and 200 is double. Listen and its level come back at the next sign-in. Talk starts off, and the talk level starts at 100.
 
