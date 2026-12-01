@@ -40,10 +40,19 @@ enabled on the server, the installer opens the same ports there.
 | TCP 80 | Let's Encrypt only. The server does not listen here |
 | TCP 443 | Operator panel, administration, and signaling |
 | UDP 50000 | Audio |
+| UDP 5060 | Phone-line signaling. Every line shares this port |
+| UDP 40100–40199 | Phone-line audio. One port per live call. This is the default range |
 
 Port 80 must be free and reachable from the Internet while the
 certificate is requested. Nothing else may listen on it. Leave other
 ports closed.
+
+The administration page, SIP, can store a narrower audio range. It is
+used the next time the service starts. Two lines that can be in a call
+at the same time need UDP 5060 and one audio port per line, for example
+40100 and 40101. Open that range in the cloud panel and in `ufw`. The
+public address shown on the SIP page is the address the provider is told
+to use.
 
 ## 3. Download
 

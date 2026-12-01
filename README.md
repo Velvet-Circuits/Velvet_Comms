@@ -12,7 +12,7 @@ The terms are [LICENSE](LICENSE). Third-party notices are [THIRD-PARTY.txt](THIR
 
 Velvet Comms has three places to work.
 
-The **administrator** opens `/admin.html` on the server and sets up people, channels, guest links, and the studio endpoints. An **operator** opens `/` in a browser and talks on the channels assigned to that account. A studio computer runs **4-wire** or **point-to-point**. Those programs open a page on that computer and join the server with their own account.
+The **administrator** opens `/admin.html` on the server and sets up people, channels, guest links, phone lines, and the studio endpoints. An **operator** opens `/` in a browser and talks on the channels assigned to that account. A studio computer runs **4-wire** or **point-to-point**. Those programs open a page on that computer and join the server with their own account.
 
 The pictures below are a sample workspace. Names, folders, and routes are examples.
 
@@ -22,11 +22,11 @@ Audio is 48 kHz. A party channel is one mono stream. A point-to-point group carr
 
 On a local server the page is `http://127.0.0.1:8080/admin.html`. On a public server it is `https://` plus the server name, then `/admin.html`.
 
-A new installation signs in with `velvet`. The next screen asks for a new password of at least 8 characters. After that change, `velvet` and the password in the environment file are no longer accepted. The new password is stored with the server data. An authenticator is recommended and can be turned on later, under Security. The server then runs for 5 days without a license. Administration stays open after those days. Operators, guests, and endpoint audio stay closed until a license for this machine is saved.
+A new installation signs in with `velvet`. The next screen asks for a new password of at least 8 characters. After that change, `velvet` and the password in the environment file are no longer accepted. The new password is stored with the server data. An authenticator is recommended and can be turned on later, under Security. The server then runs for 5 days without a license. Administration stays open after those days. Operators, guests, endpoint audio, and phone calls stay closed until a license for this machine is saved.
 
 ![Administration sign-in](images/admin-login.png)
 
-The sidebar is the whole administration page: Users, Channels, Guests, 4-Wire, Point-to-point, Status, and Security.
+The sidebar is the whole administration page: Users, Channels, Guests, 4-Wire, Phone, Point-to-point, Status, Security, and SIP.
 
 ### Users
 
@@ -54,6 +54,16 @@ A 4-wire account is only for the 4-wire program. It does not open the operator p
 
 ![Two 4-wire accounts, both offline](images/admin-4wire.png)
 
+### Phone lines
+
+A phone line is a telephone hybrid. The server registers a SIP user with the provider. It does not accept phones of its own, and it does not place calls outward. An inbound call is answered and placed on the channel assigned to that line. The caller hears the channel and talks on it. A second call, while the line is busy, is refused. A line does not take a license seat. When server audio is closed, the call is refused. Registration continues, so the provider still delivers the invite.
+
+Add phone line asks for the name, the registrar, the SIP user, the password, and the channel. A saved line shows the user, the registrar, and whether it is registered. The channel can be changed later. Password on a saved line is a new password. Leave it empty and Save keeps the one already stored.
+
+Four lines fit on one row. A single line uses the full width.
+
+![Phone lines, with one registered line on its channel](images/admin-phone.png)
+
 ### Point-to-point
 
 A point-to-point account is only for the point-to-point program. New endpoint creates one. A routing group then names two of those computers and the crosspoint between them.
@@ -71,6 +81,16 @@ Status is live. Nothing on this page is stored. It shows CPU, traffic, who is co
 ### Security
 
 Security changes the administrator password and turns the authenticator on or off. With the authenticator on, both of those actions need a current six-digit code, or a recovery code.
+
+### SIP
+
+SIP stores the signaling port and the audio port range for the phone lines. Saving does not reopen the sockets. The new values are used the next time the service starts. Until a range is saved, the service uses the ports from the installation: UDP 5060 for signaling and UDP 40100–40199 for audio.
+
+Every line shares the signaling port. Each live call takes one audio port. Two lines that can be in a call at the same time need three UDP ports: 5060, plus one audio port per line. The picture is that case, 40100–40101. Open those ports in the cloud firewall and, when ufw is active, on the server. Signaling port 0 turns phone lines off.
+
+The page shows the public address and does not change it. That address is the one the provider is told to use for signaling and audio. On a cloud server it has to be the public address of the machine.
+
+![SIP configuration, with the audio range narrowed to two calls](images/admin-sip.png)
 
 ## Operator
 
