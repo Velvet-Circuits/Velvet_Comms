@@ -32,7 +32,9 @@ The sidebar is the whole administration page: Users, Channels, Guests, 4-Wire, P
 
 A user is an account for the operator page. The role is operator or director. Each user is given the channels that person may use, and for each channel whether talk and listen start available. Folders only organise the list. They do not grant rights. A folder can sit inside another folder, up to 4 levels.
 
-Unlock closes that person's sign-in. Clone makes copies with the same channels, role, and folder, each with a new password. Password shows the current password. Edit changes the name, the role, the folder, and the channels.
+Room is where the person works, for example Control room. People in the same room already hear each other in the air, so the intercom leaves them out of each other's mix on every channel. A director on a speaker then does not hear the coordinator beside him a second time, late, from the speaker. The talk lights still show who is speaking. Leave Room empty for anyone who works alone or somewhere else. Room names that differ only in capitals are the same room.
+
+Unlock closes that person's sign-in. Clone makes copies with the same channels, role, room, and folder, each with a new password. Password shows the current password. Edit changes the name, the role, the room, the folder, and the channels.
 
 ![Users, with a studio folder open](images/admin-users.png)
 
